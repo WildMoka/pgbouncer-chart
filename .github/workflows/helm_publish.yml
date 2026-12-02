@@ -8,13 +8,13 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       -
         name: Extract tag name
         run: echo "X_TAG=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
       -
         name: Publish Helm charts
-        uses: stefanprodan/helm-gh-pages@master
+        uses: stefanprodan/helm-gh-pages@89c6698c192e70ed0e495bee7d3d1ca5b477fe82 # master 2023-09-27 (v1.7.0+1)
         with:
           token: ${{ secrets.HELM_PUBLISH_TOKEN }}
           charts_dir: .
